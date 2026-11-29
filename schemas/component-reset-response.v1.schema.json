@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "ResetScope": {
+      "description": "`POST /v1/components/reset` scope.",
+      "enum": [
+        "ram",
+        "trial",
+        "storage",
+        "all"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "reset_components": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ComponentId"
+      },
+      "type": "array"
+    },
+    "scope": {
+      "$ref": "#/$defs/ResetScope"
+    }
+  },
+  "required": [
+    "ok",
+    "scope"
+  ],
+  "title": "ResetResponse",
+  "type": "object"
+}

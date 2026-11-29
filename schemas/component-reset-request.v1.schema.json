@@ -1,0 +1,35 @@
+{
+  "$defs": {
+    "ResetScope": {
+      "description": "`POST /v1/components/reset` scope.",
+      "enum": [
+        "ram",
+        "trial",
+        "storage",
+        "all"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`POST /v1/components/reset` body.",
+  "properties": {
+    "bitlocker_ack": {
+      "default": false,
+      "type": "boolean"
+    },
+    "reboot": {
+      "default": false,
+      "type": "boolean"
+    },
+    "scope": {
+      "$ref": "#/$defs/ResetScope"
+    }
+  },
+  "required": [
+    "scope"
+  ],
+  "title": "ResetRequest",
+  "type": "object"
+}

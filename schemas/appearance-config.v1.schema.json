@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dark": {
+      "type": "boolean"
+    },
+    "high_contrast": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "tinted": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dark",
+    "high_contrast",
+    "tinted"
+  ],
+  "title": "AppearanceConfig",
+  "type": "object"
+}

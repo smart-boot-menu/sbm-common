@@ -1,0 +1,26 @@
+[package]
+name = "sbm-verify"
+description = "no_std Ed25519 verification, strict JSON parsing, payload validators, and anti-rollback rules for Smart Boot Menu signed components"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["std"]
+std = ["serde/std", "serde_json/std", "sbm-types/std", "sbm-protocol/std"]
+# Host tools only (sbm-manager-cli, release tooling): key generation and manifest signing.
+sign = ["std", "dep:getrandom", "dep:zeroize"]
+
+[dependencies]
+sbm-types.workspace = true
+sbm-protocol = { workspace = true }
+serde.workspace = true
+serde_json.workspace = true
+ed25519-dalek.workspace = true
+sha2.workspace = true
+getrandom = { version = "0.3", optional = true }
+zeroize = { version = "1.8", default-features = false, features = ["alloc"], optional = true }
+
+[lints]

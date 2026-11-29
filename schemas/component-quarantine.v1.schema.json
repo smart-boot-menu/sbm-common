@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "QuarantineEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_id": {
+          "type": "string"
+        },
+        "component": {
+          "$ref": "#/$defs/ComponentId"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "recorded_at_unix": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "build_id",
+        "sha256",
+        "reason",
+        "recorded_at_unix"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/QuarantineEntry"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "title": "ComponentQuarantine",
+  "type": "object"
+}

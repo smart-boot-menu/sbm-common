@@ -18,7 +18,12 @@ pub const PROTOCOL_V1: ProtocolVersion = ProtocolVersion { major: 1, minor: 0 };
 pub const COMMAND_SIGNING_DOMAIN_V1: &[u8] = b"sbm-cmd-v1\0";
 
 mod canonical;
-pub use canonical::{command_canonical_json, command_signing_preimage};
+pub mod components;
+pub use canonical::{
+    command_canonical_json, command_signing_preimage, compact_json, component_canonical_json,
+    component_signing_preimage,
+};
+pub use components::*;
 
 // ============================================================================
 // 1. Compatibility Negotiation (Spec 07)

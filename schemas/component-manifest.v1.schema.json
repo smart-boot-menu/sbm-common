@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "ComponentArch": {
+      "description": "Architecture a signed component payload is built for.",
+      "enum": [
+        "x86_64",
+        "aarch64",
+        "any"
+      ],
+      "type": "string"
+    },
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "KeyScope": {
+      "description": "Trust scope of a signing key. Release keys and dev keys never verify each other's manifests.",
+      "enum": [
+        "release",
+        "dev"
+      ],
+      "type": "string"
+    },
+    "PayloadFormat": {
+      "description": "Structural payload format; MUST equal [`ComponentId::expected_format`].",
+      "enum": [
+        "pe_efi",
+        "json_bundle",
+        "qoi_image",
+        "elf_static_musl"
+      ],
+      "type": "string"
+    },
+    "ProtocolVersion": {
+      "properties": {
+        "major": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minor": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arch": {
+      "$ref": "#/$defs/ComponentArch"
+    },
+    "asset_name": {
+      "description": "Required iff `component == uefi-logo`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "build_id": {
+      "description": "1..=64 ASCII `[A-Za-z0-9._-]`.",
+      "type": "string"
+    },
+    "component": {
+      "$ref": "#/$defs/ComponentId"
+    },
+    "expires_at_unix": {
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "ipc_protocol_max": {
+      "$ref": "#/$defs/ProtocolVersion"
+    },
+    "ipc_protocol_min": {
+      "$ref": "#/$defs/ProtocolVersion"
+    },
+    "issued_at_unix": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "key_id": {
+      "description": "`\"sha256:\"` + 64 lowercase hex of `SHA-256(raw 32-byte Ed25519 public key)`.",
+      "type": "string"
+    },
+    "key_scope": {
+      "$ref": "#/$defs/KeyScope"
+    },
+    "max_base_abi": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "min_base_abi": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "payload_format": {
+      "$ref": "#/$defs/PayloadFormat"
+    },
+    "payload_sha256": {
+      "description": "64 lowercase hex characters.",
+      "type": "string"
+    },
+    "payload_size": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "description": "MUST be `\"1.0\"`.",
+      "type": "string"
+    },
+    "security_epoch": {
+      "description": "MUST be `>=` the base OS epoch for this component.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sequence": {
+      "description": "`>= 1`; monotonic per ledger entry.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "signature_ed25519_hex": {
+      "description": "128 lowercase hex characters (64-byte Ed25519 signature).",
+      "type": "string"
+    },
+    "version": {
+      "description": "1..=64 printable ASCII.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "component",
+    "arch",
+    "version",
+    "build_id",
+    "security_epoch",
+    "sequence",
+    "payload_format",
+    "payload_size",
+    "payload_sha256",
+    "min_base_abi",
+    "ipc_protocol_min",
+    "ipc_protocol_max",
+    "key_scope",
+    "key_id",
+    "issued_at_unix",
+    "signature_ed25519_hex"
+  ],
+  "title": "ComponentManifest",
+  "type": "object"
+}

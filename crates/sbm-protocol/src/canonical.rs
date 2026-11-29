@@ -17,7 +17,12 @@ use serde::{Serialize, Serializer};
 
 use sbm_types::SbmErrorCode;
 
-use crate::{AuthScope, COMMAND_SIGNING_DOMAIN_V1, CommandEnvelope, CommandPayload};
+use sbm_types::{ComponentArch, ComponentId, KeyScope, PayloadFormat};
+
+use crate::components::{COMPONENT_SIGNING_DOMAIN_V1, ComponentManifest};
+use crate::{
+    AuthScope, COMMAND_SIGNING_DOMAIN_V1, CommandEnvelope, CommandPayload, ProtocolVersion,
+};
 
 #[derive(Serialize)]
 struct Signable<'a> {
@@ -53,6 +58,74 @@ pub fn command_signing_preimage(envelope: &CommandEnvelope) -> Result<Vec<u8>, S
     out.extend_from_slice(COMMAND_SIGNING_DOMAIN_V1);
     out.extend_from_slice(&json);
     Ok(out)
+}
+
+/// Mirror of [`ComponentManifest`] without `signature_ed25519_hex` (§4.3 field order).
+/// `Option::None` fields are omitted rather than serialized as `null`.
+#[derive(Serialize)]
+struct SignableComponent<'a> {
+    schema_version: &'a str,
+    component: ComponentId,
+    arch: ComponentArch,
+    version: &'a str,
+    build_id: &'a str,
+    security_epoch: u32,
+    sequence: u64,
+    payload_format: PayloadFormat,
+    payload_size: u64,
+    payload_sha256: &'a str,
+    min_base_abi: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    max_base_abi: Option<u32>,
+    ipc_protocol_min: ProtocolVersion,
+    ipc_protocol_max: ProtocolVersion,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    asset_name: Option<&'a str>,
+    key_scope: KeyScope,
+    key_id: &'a str,
+    issued_at_unix: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    expires_at_unix: Option<i64>,
+}
+
+/// Compact canonical JSON of a component manifest, excluding the signature.
+pub fn component_canonical_json(manifest: &ComponentManifest) -> Result<Vec<u8>, SbmErrorCode> {
+    let signable = SignableComponent {
+        schema_version: &manifest.schema_version,
+        component: manifest.component,
+        arch: manifest.arch,
+        version: &manifest.version,
+        build_id: &manifest.build_id,
+        security_epoch: manifest.security_epoch,
+        sequence: manifest.sequence,
+        payload_format: manifest.payload_format,
+        payload_size: manifest.payload_size,
+        payload_sha256: &manifest.payload_sha256,
+        min_base_abi: manifest.min_base_abi,
+        max_base_abi: manifest.max_base_abi,
+        ipc_protocol_min: manifest.ipc_protocol_min,
+        ipc_protocol_max: manifest.ipc_protocol_max,
+        asset_name: manifest.asset_name.as_deref(),
+        key_scope: manifest.key_scope,
+        key_id: &manifest.key_id,
+        issued_at_unix: manifest.issued_at_unix,
+        expires_at_unix: manifest.expires_at_unix,
+    };
+    to_vec(&signable).map_err(|_| SbmErrorCode::InvalidSchema)
+}
+
+/// `COMPONENT_SIGNING_DOMAIN_V1 || component_canonical_json(manifest)`.
+pub fn component_signing_preimage(manifest: &ComponentManifest) -> Result<Vec<u8>, SbmErrorCode> {
+    let json = component_canonical_json(manifest)?;
+    let mut out = Vec::with_capacity(COMPONENT_SIGNING_DOMAIN_V1.len() + json.len());
+    out.extend_from_slice(COMPONENT_SIGNING_DOMAIN_V1);
+    out.extend_from_slice(&json);
+    Ok(out)
+}
+
+/// Compact JSON for any serializable value using the same canonical writer.
+pub fn compact_json<T: Serialize>(value: &T) -> Result<Vec<u8>, SbmErrorCode> {
+    to_vec(value).map_err(|_| SbmErrorCode::InvalidSchema)
 }
 
 fn to_vec<T: Serialize>(value: &T) -> Result<Vec<u8>, CompactError> {

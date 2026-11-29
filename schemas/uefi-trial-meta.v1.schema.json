@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`uefi-{boot,ui}.trial.meta.json` and the volatile `Sbm{,Ui}TrialConfirmed` EFI variables.",
+  "properties": {
+    "build_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "trial_nonce": {
+      "type": "string"
+    },
+    "trial_sha256": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "trial_sha256",
+    "build_id",
+    "trial_nonce"
+  ],
+  "title": "UefiTrialMeta",
+  "type": "object"
+}

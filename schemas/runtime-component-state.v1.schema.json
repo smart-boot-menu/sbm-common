@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "ComponentSource": {
+      "enum": [
+        "base",
+        "ram",
+        "storage",
+        "prev",
+        "trial",
+        "built_in"
+      ],
+      "type": "string"
+    },
+    "ComponentStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "component": {
+          "$ref": "#/$defs/ComponentId"
+        },
+        "ipc_protocol_max": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProtocolVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ipc_protocol_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProtocolVersion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KeyScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quarantined_fallback": {
+          "default": false,
+          "type": "boolean"
+        },
+        "rollback_available": {
+          "default": false,
+          "type": "boolean"
+        },
+        "security_epoch": {
+          "default": null,
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sequence": {
+          "default": null,
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sha256": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/ComponentSource"
+        },
+        "version": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "source"
+      ],
+      "type": "object"
+    },
+    "KeyScope": {
+      "description": "Trust scope of a signing key. Release keys and dev keys never verify each other's manifests.",
+      "enum": [
+        "release",
+        "dev"
+      ],
+      "type": "string"
+    },
+    "ProtocolVersion": {
+      "properties": {
+        "major": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minor": {
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_abi": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "boot_esp_resolved": {
+      "type": "boolean"
+    },
+    "components": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ComponentStatus"
+      },
+      "type": "array"
+    },
+    "production_trust": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "base_abi",
+    "production_trust",
+    "boot_esp_resolved"
+  ],
+  "title": "RuntimeComponentState",
+  "type": "object"
+}

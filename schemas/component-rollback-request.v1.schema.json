@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "RollbackTarget": {
+      "description": "`POST /v1/components/rollback` destination.",
+      "enum": [
+        "prev",
+        "base"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`POST /v1/components/rollback` body. `asset_name` is required iff `uefi-logo`.",
+  "properties": {
+    "asset_name": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bitlocker_ack": {
+      "default": false,
+      "type": "boolean"
+    },
+    "component": {
+      "$ref": "#/$defs/ComponentId"
+    },
+    "reboot": {
+      "default": false,
+      "type": "boolean"
+    },
+    "to": {
+      "$ref": "#/$defs/RollbackTarget"
+    }
+  },
+  "required": [
+    "component",
+    "to"
+  ],
+  "title": "RollbackRequest",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+{
+  "$defs": {
+    "StagedReloadMode": {
+      "description": "Persistence of a staged `cored` self-reload.",
+      "enum": [
+        "ram",
+        "storage"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`/run/sbm/components/reload-cored.pending` (§7.2): `{\"mode\":\"ram\"|\"storage\"}`.",
+  "properties": {
+    "mode": {
+      "$ref": "#/$defs/StagedReloadMode"
+    }
+  },
+  "required": [
+    "mode"
+  ],
+  "title": "CoredReloadPending",
+  "type": "object"
+}

@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "UefiUiSlot": {
+      "enum": [
+        "active",
+        "prev"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "slot": {
+      "$ref": "#/$defs/UefiUiSlot"
+    },
+    "unconfirmed_boots": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "slot",
+    "sha256",
+    "unconfirmed_boots"
+  ],
+  "title": "UefiUiBootState",
+  "type": "object"
+}

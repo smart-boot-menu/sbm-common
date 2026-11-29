@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "ComponentSource": {
+      "enum": [
+        "base",
+        "ram",
+        "storage",
+        "prev",
+        "trial",
+        "built_in"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "component": {
+      "$ref": "#/$defs/ComponentId"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "promoted_from": {
+      "$ref": "#/$defs/ComponentSource"
+    },
+    "sha256": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ok",
+    "component",
+    "promoted_from",
+    "sha256"
+  ],
+  "title": "PromoteResponse",
+  "type": "object"
+}

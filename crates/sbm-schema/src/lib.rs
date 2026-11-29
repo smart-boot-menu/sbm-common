@@ -1,8 +1,13 @@
 #![forbid(unsafe_code)]
 
 use sbm_protocol::{
-    BootAttemptRecord, BootPolicy, BootSuccessReport, CapabilityHello, CommandEnvelope,
-    EfiHandoffPayload, EnrollmentRequest, EnrollmentResponse, LocalBootRequest, RecoveryManifest,
+    ApiError, AppearanceConfig, BackingDiskIdentity, BootAttemptRecord, BootPolicy,
+    BootSuccessReport, CapabilityHello, CommandEnvelope, ComponentLedger, ComponentManifest,
+    ComponentQuarantine, ComponentsReport, CoredReloadPending, DeployResponse, EfiHandoffPayload,
+    EnrollmentRequest, EnrollmentResponse, LocalBootRequest, PromoteRequest, PromoteResponse,
+    RecoveryManifest, ResetRequest, ResetResponse, RollbackRequest, RollbackResponse,
+    RuntimeComponentState, ServiceReady, TrustKeySet, UefiTrialMeta, UefiUiBootState,
+    UiBundleConfig,
 };
 use sbm_types::{
     BootTarget, CatalogIndex, DiagnosticBundle, OsCatalogEntry, OsInstallPlan,
@@ -95,6 +100,90 @@ pub fn all_schemas() -> Vec<NamedSchema> {
             filename: "diagnostic-bundle.v1.schema.json",
             schema: serde_json::to_value(schema_for!(DiagnosticBundle)).unwrap(),
         },
+        NamedSchema {
+            filename: "component-manifest.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ComponentManifest)).unwrap(),
+        },
+        NamedSchema {
+            filename: "trust-key-set.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(TrustKeySet)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-ledger.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ComponentLedger)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-quarantine.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ComponentQuarantine)).unwrap(),
+        },
+        NamedSchema {
+            filename: "appearance-config.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(AppearanceConfig)).unwrap(),
+        },
+        NamedSchema {
+            filename: "ui-bundle-config.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(UiBundleConfig)).unwrap(),
+        },
+        NamedSchema {
+            filename: "uefi-ui-boot-state.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(UefiUiBootState)).unwrap(),
+        },
+        NamedSchema {
+            filename: "uefi-trial-meta.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(UefiTrialMeta)).unwrap(),
+        },
+        NamedSchema {
+            filename: "backing-disk-identity.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(BackingDiskIdentity)).unwrap(),
+        },
+        NamedSchema {
+            filename: "runtime-component-state.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(RuntimeComponentState)).unwrap(),
+        },
+        NamedSchema {
+            filename: "service-ready.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ServiceReady)).unwrap(),
+        },
+        NamedSchema {
+            filename: "cored-reload-pending.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(CoredReloadPending)).unwrap(),
+        },
+        NamedSchema {
+            filename: "components-report.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ComponentsReport)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-deploy-response.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(DeployResponse)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-promote-request.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(PromoteRequest)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-promote-response.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(PromoteResponse)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-rollback-request.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(RollbackRequest)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-rollback-response.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(RollbackResponse)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-reset-request.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ResetRequest)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-reset-response.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ResetResponse)).unwrap(),
+        },
+        NamedSchema {
+            filename: "component-api-error.v1.schema.json",
+            schema: serde_json::to_value(schema_for!(ApiError)).unwrap(),
+        },
     ]
 }
 
@@ -107,7 +196,7 @@ mod tests {
     #[test]
     fn all_schemas_are_valid_json_objects() {
         let schemas = all_schemas();
-        assert_eq!(schemas.len(), 19);
+        assert_eq!(schemas.len(), 40);
         for s in schemas {
             assert!(s.schema.is_object(), "{} must be a JSON object", s.filename);
             assert!(
@@ -116,6 +205,25 @@ mod tests {
                 s.filename
             );
         }
+    }
+
+    #[test]
+    fn component_api_bodies_are_strict() {
+        let req: RollbackRequest =
+            serde_json::from_str(r#"{"component":"uefi-logo","asset_name":"hp","to":"prev"}"#)
+                .unwrap();
+        assert_eq!(req.to, sbm_protocol::RollbackTarget::Prev);
+        assert!(!req.bitlocker_ack);
+        assert!(serde_json::from_str::<ResetRequest>(r#"{"scope":"ram","extra":1}"#).is_err());
+        assert!(serde_json::from_str::<PromoteRequest>(r#"{"component":"nope"}"#).is_err());
+        let err = ApiError {
+            code: sbm_types::SbmErrorCode::DeprecatedEndpoint,
+            error: "gone".into(),
+        };
+        assert_eq!(
+            serde_json::to_string(&err).unwrap(),
+            r#"{"code":"deprecated_endpoint","error":"gone"}"#
+        );
     }
 
     #[test]

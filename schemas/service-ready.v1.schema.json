@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Readiness marker written atomically by a supervised service (§7.1):\n`/run/sbm/cored.ready` and `/run/sbm/ui/ready`. The supervisor requires\n`pid == <supervised child pid>`.",
+  "properties": {
+    "build_id": {
+      "type": "string"
+    },
+    "pid": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "pid",
+    "build_id"
+  ],
+  "title": "ServiceReady",
+  "type": "object"
+}

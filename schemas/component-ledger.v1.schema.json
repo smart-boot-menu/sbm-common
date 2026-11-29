@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "KeyScope": {
+      "description": "Trust scope of a signing key. Release keys and dev keys never verify each other's manifests.",
+      "enum": [
+        "release",
+        "dev"
+      ],
+      "type": "string"
+    },
+    "LedgerEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "highest_sequence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pinned_override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PinnedOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "highest_sequence"
+      ],
+      "type": "object"
+    },
+    "LedgerSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "active_build_id": {
+          "type": "string"
+        },
+        "active_key_scope": {
+          "$ref": "#/$defs/KeyScope"
+        },
+        "prev_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrevRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "active_key_scope",
+        "active_build_id"
+      ],
+      "type": "object"
+    },
+    "PinnedOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "build_id": {
+          "type": "string"
+        },
+        "payload_sha256": {
+          "type": "string"
+        },
+        "sequence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "build_id",
+        "payload_sha256",
+        "sequence"
+      ],
+      "type": "object"
+    },
+    "PrevRef": {
+      "additionalProperties": false,
+      "properties": {
+        "build_id": {
+          "type": "string"
+        },
+        "key_scope": {
+          "$ref": "#/$defs/KeyScope"
+        },
+        "payload_sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_scope",
+        "build_id",
+        "payload_sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "additionalProperties": {
+        "$ref": "#/$defs/LedgerEntry"
+      },
+      "default": {},
+      "description": "Keyed by `\"<slot_key>:<key_scope>\"`.",
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "slots": {
+      "additionalProperties": {
+        "$ref": "#/$defs/LedgerSlot"
+      },
+      "default": {},
+      "description": "Keyed by `\"<slot_key>\"`.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "title": "ComponentLedger",
+  "type": "object"
+}

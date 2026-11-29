@@ -1,0 +1,132 @@
+{
+  "profile": "component-signing-v1",
+  "note": "The seed is a published test key. It is not a release or dev signing key.",
+  "seed_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+  "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+  "key_id": "sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6",
+  "domain_hex": "73626d2d636f6d702d763100",
+  "verify_context": {
+    "base_abi": 2,
+    "base_build_unix": 1795000000,
+    "security_epoch_floor": 1,
+    "now_unix": 1795900200,
+    "trust": "test key enrolled in both release and dev sets for all components"
+  },
+  "cases": [
+    {
+      "name": "recovery_ui_dev",
+      "manifest": {
+        "schema_version": "1.0",
+        "component": "recovery-ui",
+        "arch": "x86_64",
+        "version": "26.11.28-dev.1",
+        "build_id": "dev-a1b2c3d4-1795900123",
+        "security_epoch": 1,
+        "sequence": 1,
+        "payload_format": "elf_static_musl",
+        "payload_size": 1652696,
+        "payload_sha256": "46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862",
+        "min_base_abi": 1,
+        "ipc_protocol_min": {
+          "major": 1,
+          "minor": 0
+        },
+        "ipc_protocol_max": {
+          "major": 1,
+          "minor": 0
+        },
+        "key_scope": "dev",
+        "key_id": "sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6",
+        "issued_at_unix": 1795900123,
+        "signature_ed25519_hex": "60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d17427565161289f3731b8ea741a0e23308e7d402e9905795ae78a14cb3c11644e3907"
+      },
+      "canonical_json": "{\"schema_version\":\"1.0\",\"component\":\"recovery-ui\",\"arch\":\"x86_64\",\"version\":\"26.11.28-dev.1\",\"build_id\":\"dev-a1b2c3d4-1795900123\",\"security_epoch\":1,\"sequence\":1,\"payload_format\":\"elf_static_musl\",\"payload_size\":1652696,\"payload_sha256\":\"46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862\",\"min_base_abi\":1,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123}",
+      "signature_ed25519_hex": "60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d17427565161289f3731b8ea741a0e23308e7d402e9905795ae78a14cb3c11644e3907"
+    },
+    {
+      "name": "uefi_logo_dev_optional_fields",
+      "manifest": {
+        "schema_version": "1.0",
+        "component": "uefi-logo",
+        "arch": "any",
+        "version": "26.11.28",
+        "build_id": "logo-hp-1795900123",
+        "security_epoch": 1,
+        "sequence": 1795900123,
+        "payload_format": "qoi_image",
+        "payload_size": 4096,
+        "payload_sha256": "bde84bc63d039938343207e602288a93579d5f9a868b81076a72964050606edf",
+        "min_base_abi": 1,
+        "max_base_abi": 3,
+        "ipc_protocol_min": {
+          "major": 1,
+          "minor": 0
+        },
+        "ipc_protocol_max": {
+          "major": 1,
+          "minor": 0
+        },
+        "asset_name": "hp",
+        "key_scope": "dev",
+        "key_id": "sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6",
+        "issued_at_unix": 1795900123,
+        "expires_at_unix": 1798492123,
+        "signature_ed25519_hex": "d18053ed8e0a1a76a126505e41df5fa7e59e9221893039859339a0e50a113149a47269dc98847f295d9f0caacf9f5d597fd8406a056f44fcae0553d81a555d03"
+      },
+      "canonical_json": "{\"schema_version\":\"1.0\",\"component\":\"uefi-logo\",\"arch\":\"any\",\"version\":\"26.11.28\",\"build_id\":\"logo-hp-1795900123\",\"security_epoch\":1,\"sequence\":1795900123,\"payload_format\":\"qoi_image\",\"payload_size\":4096,\"payload_sha256\":\"bde84bc63d039938343207e602288a93579d5f9a868b81076a72964050606edf\",\"min_base_abi\":1,\"max_base_abi\":3,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"asset_name\":\"hp\",\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123,\"expires_at_unix\":1798492123}",
+      "signature_ed25519_hex": "d18053ed8e0a1a76a126505e41df5fa7e59e9221893039859339a0e50a113149a47269dc98847f295d9f0caacf9f5d597fd8406a056f44fcae0553d81a555d03"
+    },
+    {
+      "name": "uefi_boot_release_aarch64",
+      "manifest": {
+        "schema_version": "1.0",
+        "component": "uefi-boot",
+        "arch": "aarch64",
+        "version": "0.4.0",
+        "build_id": "rel-0.4.0-aarch64",
+        "security_epoch": 2,
+        "sequence": 40,
+        "payload_format": "pe_efi",
+        "payload_size": 1048576,
+        "payload_sha256": "3242ae59350fe0db3ebff1cf14ed871d164c280ade1befc689f3020d8a270ee9",
+        "min_base_abi": 2,
+        "ipc_protocol_min": {
+          "major": 1,
+          "minor": 0
+        },
+        "ipc_protocol_max": {
+          "major": 1,
+          "minor": 1
+        },
+        "key_scope": "release",
+        "key_id": "sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6",
+        "issued_at_unix": 1795900123,
+        "signature_ed25519_hex": "2c31f8fd15e7e8446437b5ad25ecb334aa0d28219417df6ba9c58b1f03899e20a040c44f07251499f3245f41a711283b94ba586dd97ee95d809907f076a3e309"
+      },
+      "canonical_json": "{\"schema_version\":\"1.0\",\"component\":\"uefi-boot\",\"arch\":\"aarch64\",\"version\":\"0.4.0\",\"build_id\":\"rel-0.4.0-aarch64\",\"security_epoch\":2,\"sequence\":40,\"payload_format\":\"pe_efi\",\"payload_size\":1048576,\"payload_sha256\":\"3242ae59350fe0db3ebff1cf14ed871d164c280ade1befc689f3020d8a270ee9\",\"min_base_abi\":2,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":1},\"key_scope\":\"release\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123}",
+      "signature_ed25519_hex": "2c31f8fd15e7e8446437b5ad25ecb334aa0d28219417df6ba9c58b1f03899e20a040c44f07251499f3245f41a711283b94ba586dd97ee95d809907f076a3e309"
+    }
+  ],
+  "reject_cases": [
+    {
+      "name": "tampered_sequence",
+      "manifest_json": "{\"schema_version\":\"1.0\",\"component\":\"recovery-ui\",\"arch\":\"x86_64\",\"version\":\"26.11.28-dev.1\",\"build_id\":\"dev-a1b2c3d4-1795900123\",\"security_epoch\":1,\"sequence\":2,\"payload_format\":\"elf_static_musl\",\"payload_size\":1652696,\"payload_sha256\":\"46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862\",\"min_base_abi\":1,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123,\"signature_ed25519_hex\":\"60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d17427565161289f3731b8ea741a0e23308e7d402e9905795ae78a14cb3c11644e3907\"}",
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "malleable_signature_s_plus_l",
+      "manifest_json": "{\"schema_version\":\"1.0\",\"component\":\"recovery-ui\",\"arch\":\"x86_64\",\"version\":\"26.11.28-dev.1\",\"build_id\":\"dev-a1b2c3d4-1795900123\",\"security_epoch\":1,\"sequence\":1,\"payload_format\":\"elf_static_musl\",\"payload_size\":1652696,\"payload_sha256\":\"46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862\",\"min_base_abi\":1,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123,\"signature_ed25519_hex\":\"60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d1742743255785b99a4310c11112b1012a6d92402e9905795ae78a14cb3c11644e3917\"}",
+      "expected_error": "signature_invalid"
+    },
+    {
+      "name": "duplicate_key_sequence",
+      "manifest_json": "{\"sequence\":999,\"schema_version\":\"1.0\",\"component\":\"recovery-ui\",\"arch\":\"x86_64\",\"version\":\"26.11.28-dev.1\",\"build_id\":\"dev-a1b2c3d4-1795900123\",\"security_epoch\":1,\"sequence\":1,\"payload_format\":\"elf_static_musl\",\"payload_size\":1652696,\"payload_sha256\":\"46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862\",\"min_base_abi\":1,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123,\"signature_ed25519_hex\":\"60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d17427565161289f3731b8ea741a0e23308e7d402e9905795ae78a14cb3c11644e3907\"}",
+      "expected_error": "invalid_schema"
+    },
+    {
+      "name": "unknown_field",
+      "manifest_json": "{\"custom_ui_efi\":\"x.efi\",\"schema_version\":\"1.0\",\"component\":\"recovery-ui\",\"arch\":\"x86_64\",\"version\":\"26.11.28-dev.1\",\"build_id\":\"dev-a1b2c3d4-1795900123\",\"security_epoch\":1,\"sequence\":1,\"payload_format\":\"elf_static_musl\",\"payload_size\":1652696,\"payload_sha256\":\"46ce7d22b2d1dda57c3429ebe3027f6d97f7a81ea3ea866593a1b9da4519f862\",\"min_base_abi\":1,\"ipc_protocol_min\":{\"major\":1,\"minor\":0},\"ipc_protocol_max\":{\"major\":1,\"minor\":0},\"key_scope\":\"dev\",\"key_id\":\"sha256:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6\",\"issued_at_unix\":1795900123,\"signature_ed25519_hex\":\"60dfb455eeb266af3e080fbd1beedfbaa6d4627d62b52e01ff26bd5317d17427565161289f3731b8ea741a0e23308e7d402e9905795ae78a14cb3c11644e3907\"}",
+      "expected_error": "invalid_schema"
+    }
+  ]
+}

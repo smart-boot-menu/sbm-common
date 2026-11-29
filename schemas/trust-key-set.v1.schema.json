@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "KeyScope": {
+      "description": "Trust scope of a signing key. Release keys and dev keys never verify each other's manifests.",
+      "enum": [
+        "release",
+        "dev"
+      ],
+      "type": "string"
+    },
+    "TrustKey": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_components": {
+          "items": {
+            "$ref": "#/$defs/ComponentId"
+          },
+          "type": "array"
+        },
+        "created_at_unix": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "expires_at_unix": {
+          "default": null,
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "public_key_ed25519_hex": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "label",
+        "public_key_ed25519_hex",
+        "allowed_components",
+        "created_at_unix"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "keys": {
+      "items": {
+        "$ref": "#/$defs/TrustKey"
+      },
+      "type": "array"
+    },
+    "revoked_key_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/KeyScope"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scope",
+    "keys"
+  ],
+  "title": "TrustKeySet",
+  "type": "object"
+}

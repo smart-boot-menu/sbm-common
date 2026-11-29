@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Signed `\\EFI\\sbm\\bundle.json` (`uefi-bundle`). `custom_ui_efi` is intentionally absent,\nso `deny_unknown_fields` rejects it.",
+  "properties": {
+    "boot_mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cache_policy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cloud_timeout_seconds": {
+      "format": "uint16",
+      "maximum": 65535,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "color_tint": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "default_theme": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generated_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hardware_logos": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "local_timeout_seconds": {
+      "format": "uint16",
+      "maximum": 65535,
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qoi_logos_cached": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "tools": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ui": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "title": "UiBundleConfig",
+  "type": "object"
+}

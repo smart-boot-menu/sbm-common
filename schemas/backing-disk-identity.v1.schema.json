@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "gpt_disk_guid": {
+      "type": "string"
+    },
+    "root_partuuid": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "verity_partuuid": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "gpt_disk_guid",
+    "root_partuuid",
+    "verity_partuuid"
+  ],
+  "title": "BackingDiskIdentity",
+  "type": "object"
+}

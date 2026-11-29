@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "ComponentId": {
+      "description": "Compile-time allowlist of updatable SBM components. Arbitrary target paths are forbidden.",
+      "enum": [
+        "uefi-boot",
+        "uefi-ui",
+        "uefi-bundle",
+        "uefi-logo",
+        "recovery-ui",
+        "cored",
+        "ctl",
+        "installer"
+      ],
+      "type": "string"
+    },
+    "DeployMode": {
+      "description": "`POST /v1/components/deploy?mode=…`.",
+      "enum": [
+        "ram",
+        "storage",
+        "trial"
+      ],
+      "type": "string"
+    },
+    "KeyScope": {
+      "description": "Trust scope of a signing key. Release keys and dev keys never verify each other's manifests.",
+      "enum": [
+        "release",
+        "dev"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`POST /v1/components/deploy` response.",
+  "properties": {
+    "asset_name": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "build_id": {
+      "type": "string"
+    },
+    "component": {
+      "$ref": "#/$defs/ComponentId"
+    },
+    "key_scope": {
+      "$ref": "#/$defs/KeyScope"
+    },
+    "mode": {
+      "$ref": "#/$defs/DeployMode"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "rebooting": {
+      "default": false,
+      "type": "boolean"
+    },
+    "reloading": {
+      "default": false,
+      "type": "boolean"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ok",
+    "component",
+    "mode",
+    "version",
+    "build_id",
+    "sha256",
+    "key_scope"
+  ],
+  "title": "DeployResponse",
+  "type": "object"
+}
